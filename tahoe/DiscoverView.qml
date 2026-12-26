@@ -685,8 +685,8 @@ Item {
               layer.enabled: true
               Image {
                 anchors.centerIn: parent
-                width: parent.width * 1.34
-                height: parent.height * 1.34
+                width: parent.width * 1.16
+                height: parent.height * 1.16
                 source: Qt.resolvedUrl("../assets/app-store-light.png")
                 fillMode: Image.PreserveAspectCrop
                 sourceSize.width: 320
