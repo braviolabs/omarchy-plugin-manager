@@ -27,7 +27,40 @@ Or launch anytime from the Omarchy App Launcher / Launchpad (**App Store**) or C
 omarchy-shell app-store toggle
 omarchy-shell app-store openTab packages
 omarchy-shell app-store openTab updates
+omarchy-shell app-store setPreviewMode light   # "dark" | "light" | "" (auto)
 ```
+
+## Pinning to the Dock (`animated.dock`)
+
+`./install.sh` installs crisp 512×512 Retina icons to:
+
+- Dark mode icon (default): `~/.local/share/icons/hicolor/512x512/apps/app-store.png`
+- Light mode icon: `~/.local/share/icons/hicolor/512x512/apps/app-store-light.png`
+
+To pin the App Store to `animated.dock` in `~/.config/omarchy/shell.json` so running App Store windows attach to the macOS App Store icon (rather than `org.quickshell`), add this entry to `animated.dock`'s `items` array:
+
+```json
+{
+  "desktop": "app-store",
+  "icon": "/home/<user>/.local/share/icons/hicolor/512x512/apps/app-store.png",
+  "label": "App Store",
+  "tint": false
+}
+```
+
+Swap `app-store.png` for `app-store-light.png` if you prefer the blue light-mode icon.
+
+## IPC Routes
+
+| Command | Description |
+|---|---|
+| `omarchy-shell app-store toggle` | Show or hide the App Store window |
+| `omarchy-shell app-store openTab <tab>` | Jump to `discover`, `packages`, `appearance`, `productivity`, `widgets`, `develop`, `categories`, `updates`, or `account` |
+| `omarchy-shell app-store openPlugin <id>` | Open a plugin's detail page directly |
+| `omarchy-shell app-store openPackage <name>` | Open an Arch/AUR package detail page directly |
+| `omarchy-shell app-store setSearch <query>` | Pre-fill the sidebar Search pill |
+| `omarchy-shell app-store setPreviewMode <mode>` | Switch appearance live (`dark`, `light`, or `""` for auto) |
+| `omarchy-shell app-store status` | Print JSON status (`opened`, `activeNav`, counts, updates) |
 
 ## Keyboard Shortcuts
 
