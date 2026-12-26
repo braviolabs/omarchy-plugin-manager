@@ -1,0 +1,14 @@
+[Desktop Entry]
+Type=Application
+Name=App Store
+GenericName=Omarchy Plugin & Package Store
+Comment=macOS Tahoe 26 App Store for Omarchy Plugins and Arch/AUR Packages
+Exec=omarchy-shell app-store toggle
+TryExec=omarchy-shell
+Icon=@ICON@
+Terminal=false
+StartupNotify=false
+StartupWMClass=org.quickshell
+Categories=System;PackageManager;Settings;
+Keywords=app store;plugins;packages;aur;pacman;yay;install;updates;omarchy;marketplace;
+X-OmarchyAppStore-Managed=true

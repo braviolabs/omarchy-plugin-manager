@@ -4618,7 +4618,7 @@ test("bar update dot projects the panel's confirmed count without changing butto
   const barWidget = readFileSync(new URL("../BarWidget.qml", import.meta.url), "utf8")
 
   assert.match(barWidget,
-    /readonly property int updateCount: panelLoader\.item \? panelLoader\.item\.behindCount : 0/)
+    /readonly property int updateCount:[\s\S]*panelLoader\.item \? panelLoader\.item\.behindCount : 0/)
   assert.match(barWidget, /visible: root\.updateCount > 0/)
   assert.match(barWidget,
     /anchors\.right: button\.right\s+anchors\.rightMargin: Style\.space\(3\)\s+anchors\.top: button\.top\s+anchors\.topMargin: Style\.space\(5\)/)
@@ -4629,9 +4629,9 @@ test("bar update dot projects the panel's confirmed count without changing butto
   const tooltipExpression = /tooltipText:\s*(.+)/.exec(barWidget)?.[1]
   assert.ok(tooltipExpression)
   const tooltipText = new Function("root", `return ${tooltipExpression}`)
-  assert.equal(tooltipText({ updateCount: 0 }), "Plugins")
-  assert.equal(tooltipText({ updateCount: 2 }), "Plugins - 2 to update")
-  assert.equal(tooltipText({ updateCount: 12 }), "Plugins - 12 to update")
+  assert.equal(tooltipText({ updateCount: 0 }), "App Store")
+  assert.equal(tooltipText({ updateCount: 2 }), "App Store — 2 updates")
+  assert.equal(tooltipText({ updateCount: 12 }), "App Store — 12 updates")
   assert.match(barWidget,
     /if \(b === Qt\.MiddleButton\) root\.refresh\(\)\s+else root\.openFromBar\(\)/)
 })
@@ -5411,9 +5411,10 @@ test("the expanded summary elides before the tab cluster instead of running unde
 
 test("the manifest registers the expanded window as a panel kind", () => {
   const manifest = JSON.parse(readFileSync(new URL("../manifest.json", import.meta.url), "utf8"))
-  assert.deepEqual(manifest.kinds, ["bar-widget", "panel"])
+  assert.deepEqual(manifest.kinds, ["bar-widget", "panel", "service"])
   assert.equal(manifest.entryPoints.barWidget, "BarWidget.qml")
   assert.equal(manifest.entryPoints.panel, "Expanded.qml")
+  assert.equal(manifest.entryPoints.service, "Service.qml")
 })
 
 test("the store owns the pending confirmation flow for both windows", () => {

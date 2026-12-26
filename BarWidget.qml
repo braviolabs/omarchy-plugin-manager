@@ -5,6 +5,7 @@ import qs.Commons
 import qs.Commons as OmarchyTheme
 import qs.Ui
 import "PopupBridge.js" as PopupBridge
+import "AppStoreBridge.js" as AppStoreBridge
 
 // Bar entry for the plugin manager: one puzzle-piece icon that opens the
 // panel listing every plugin the shell discovered.
@@ -56,10 +57,14 @@ BarWidget {
   // ---- Shape contract for shell.summon/hide/toggle routing:
   //      Bar.findPanelWidget requires open/close/opened on the bar-widget
   //      root, so these delegate down to the loaded panel.
-  readonly property bool opened: panelLoader.item ? panelLoader.item.opened === true : false
+  readonly property bool opened: AppStoreBridge.hasService()
+    ? AppStoreBridge.isOpened()
+    : (panelLoader.item ? panelLoader.item.opened === true : false)
   // The loaded panel owns update evidence and the process that produces it.
   // Project its confirmed count instead of starting another check for the bar.
-  readonly property int updateCount: panelLoader.item ? panelLoader.item.behindCount : 0
+  readonly property int updateCount: AppStoreBridge.hasService()
+    ? AppStoreBridge.updateCount()
+    : (panelLoader.item ? panelLoader.item.behindCount : 0)
 
   // The output this bar instance draws on, so the expanded window can hand
   // back to the popup on the same monitor (see PopupBridge.js).
@@ -71,21 +76,25 @@ BarWidget {
 
   function open() {
     cancelPopupArrange()
+    if (typeof AppStoreBridge !== "undefined" && AppStoreBridge.show()) return
     if (panelLoader.item) panelLoader.item.open()
   }
 
   function close() {
     cancelPopupArrange()
+    if (typeof AppStoreBridge !== "undefined" && AppStoreBridge.hide()) return
     if (panelLoader.item) panelLoader.item.close()
   }
 
   function togglePanel() {
     cancelPopupArrange()
+    if (typeof AppStoreBridge !== "undefined" && AppStoreBridge.toggle()) return
     if (panelLoader.item) panelLoader.item.toggle()
   }
 
   function openFromBar() {
     cancelPopupArrange()
+    if (typeof AppStoreBridge !== "undefined" && AppStoreBridge.toggle()) return
     if (panelLoader.item) panelLoader.item.openFromBar()
   }
 
@@ -135,8 +144,8 @@ BarWidget {
     id: button
     anchors.fill: parent
     bar: root.bar
-    text: "󰐱"
-    tooltipText: root.updateCount > 0 ? "Plugins - " + root.updateCount + " to update" : "Plugins"
+    text: "󰀻"
+    tooltipText: root.updateCount > 0 ? "App Store — " + root.updateCount + " updates" : "App Store"
 
     // Middle click re-reads the list without opening anything — the same
     // "refresh in place" gesture the weather and clock widgets use.

@@ -1,0 +1,14 @@
+singleton TahoePalette 1.0 TahoePalette.qml
+AppStoreIcon 1.0 AppStoreIcon.qml
+GetPillButton 1.0 GetPillButton.qml
+AppStoreRowCard 1.0 AppStoreRowCard.qml
+MacSwitch 1.0 MacSwitch.qml
+OverlayScrollBar 1.0 OverlayScrollBar.qml
+DiscoverView 1.0 DiscoverView.qml
+CategoryFeedView 1.0 CategoryFeedView.qml
+CategoriesIndexView 1.0 CategoriesIndexView.qml
+PluginDetailView 1.0 PluginDetailView.qml
+PackagesView 1.0 PackagesView.qml
+PackageDetailView 1.0 PackageDetailView.qml
+UpdatesView 1.0 UpdatesView.qml
+AccountView 1.0 AccountView.qml

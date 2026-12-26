@@ -1,3 +1,62 @@
+# Omarchy App Store (macOS Tahoe 26 Edition)
+
+> A macOS Tahoe 26 Liquid Glass App Store fork of [juancasanueva/omarchy-plugin-manager](https://github.com/juancasanueva/omarchy-plugin-manager) for [Omarchy](https://omarchy.org/), unifying the **Omarchy Plugin Marketplace** with a dedicated **Arch & AUR Packages** store powered by `pacman` and `yay`.
+
+![Omarchy App Store — macOS Tahoe 26 Discover](preview.png)
+
+## Highlights
+
+- **macOS Tahoe 26 Liquid Glass Design**: Floating rounded glass sidebar with integrated traffic lights, rounded Search pill, SF-style outline icons, Updates badge, bottom user Account row, Dark Mode primary + automatic Light Mode adaptation.
+- **Discover, Categories & Curated Plugin Shelves**: Browse 6,100+ Omarchy shell plugins with the Tahoe Liquid Glass hero spotlight, editorial cards, and multi-column shelves (*Plugins That Look Great on macOS Tahoe*, *Great New Plugins and Updates*, *Most Loved Plugins*, *Top Starred on GitHub*).
+- **App Store Plugin Detail Pages**: Back navigation, Share/Copy URL, GitHub Stars, Watch bookmarks, verified badges, solid blue `GET` / `UPDATE` pills, Enable/Disable switches, bar placement controls, 6-column metadata strip, and high-res preview showcase.
+- **Dedicated Packages & AUR Area**: Separate **Packages** tab for browsing, searching, installing, updating, and safely removing official Arch/Omarchy repository packages and AUR packages via `pacman`, `yay`, `checkupdates`, and the AUR RPC v5 API — plus a one-click **AUR TUI** launcher (`omarchy-pkg-aur-install`) and core/dependency removal protection inspired by [Pegorim/omaplug](https://github.com/Pegorim/omaplug).
+- **Unified Updates & Account Management**: Check and apply verified plugin updates alongside Arch/Omarchy repository and AUR updates, arrange your Omarchy bar layout via drag-and-drop, and configure verification & appearance preferences from your Account view.
+- **Native Launcher & Icon**: Automatically installs `App Store` (`app-store.desktop`) with the macOS App Store icon into `~/.local/share/applications/` and registers the `omarchy-shell app-store` IPC route.
+
+## Install
+
+```bash
+git clone https://github.com/braviolabs/omarchy-plugin-manager.git
+cd omarchy-plugin-manager
+./install.sh
+```
+
+Or launch anytime from the Omarchy App Launcher / Launchpad (**App Store**) or CLI:
+
+```bash
+omarchy-shell app-store toggle
+omarchy-shell app-store openTab packages
+omarchy-shell app-store openTab updates
+```
+
+## Keyboard Shortcuts
+
+| Shortcut | Action |
+|---|---|
+| `Ctrl+F` or `/` | Focus sidebar Search |
+| `1` – `8` | Jump directly to sidebar tabs (Discover → Updates) |
+| `Ctrl+[` / `Alt+Left` / `Backspace` | Navigate back from detail or collection views |
+| `Ctrl+W` or `Esc` | Close detail view, clear search, or close App Store |
+
+## Testing
+
+```bash
+node --test test/*.test.mjs
+python3 -m unittest test/test_packages_helper.py test/test_github_star.py
+omarchy plugin validate .
+```
+
+## Credits
+
+- Upstream plugin manager backend, verification & pinned-update architecture: [juancasanueva/omarchy-plugin-manager](https://github.com/juancasanueva/omarchy-plugin-manager)
+- Package safety & AUR update-check patterns inspired by [Pegorim/omaplug](https://github.com/Pegorim/omaplug)
+- License: MIT
+
+---
+
+<details>
+<summary>Upstream Plugin Manager Reference (juancasanueva/omarchy-plugin-manager)</summary>
+
 # Plugin Manager
 
 An Omarchy bar widget that manages your plugins from the bar: browse the
@@ -1118,3 +1177,5 @@ not rendering a full panel or the reporter's exact IPC shutdown sequence.
 ## License
 
 MIT — see [LICENSE](LICENSE).
+
+</details>

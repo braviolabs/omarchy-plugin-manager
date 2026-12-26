@@ -7,6 +7,7 @@ import qs.Commons as OmarchyTheme
 import qs.Ui
 import "Model.js" as Model
 import "PopupBridge.js" as PopupBridge
+import "AppStoreBridge.js" as AppStoreBridge
 
 // The plugin manager with room: the same inventory and the same marketplace
 // as the popup, as a full-size overlay the shell summons on request.
@@ -97,6 +98,13 @@ Item {
       arrangeOpen = true
       showRetainedWindow()
       refreshBarLayout()
+      return
+    }
+    // Route summons through the macOS Tahoe 26 App Store window when the
+    // service is loaded.
+    if (typeof AppStoreBridge !== "undefined" && AppStoreBridge.hasService()) {
+      var tab = Model.expandedTabFromPayload(payloadJson)
+      AppStoreBridge.openTab(tab === "installed" ? "account" : "discover")
       return
     }
     // Before the window shows, because it decides which window shows. A mode
